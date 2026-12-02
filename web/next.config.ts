@@ -36,6 +36,10 @@ const CLERK_ENV = {
 
 const nextConfig: NextConfig = {
   env: CLERK_ENV,
+  experimental: {
+    // Next prompts coding agents working in this repo to upgrade when the installed version has a security advisory.
+    agentUpgrade: "security",
+  },
   async headers() {
     return [{ source: "/:path*", headers: SECURITY_HEADERS }];
   },
