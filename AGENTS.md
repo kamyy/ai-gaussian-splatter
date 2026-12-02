@@ -518,7 +518,7 @@ Operational scripts live in `scripts/dev/` (local) and `scripts/prod/` (the depl
 
 Scaffolding (three packages + CI) is in place. Host-run `next dev` can 500 with `ECONNREFUSED ::1` in sandboxes that block loopback to the Next proxy process. That is a sandbox limit, not an app bug.
 
-- **Production is deployed.** While the `DEPLOY_ENABLED` GitHub repository variable is set, every merge to `main` deploys to it through the `deploy` job ([Workflows & branch protection](#71-workflows--branch-protection)). The `scripts/prod/` scripts act on it.
+- **Production is not deployed.** It ran on AWS and was torn down to cut cost, so there is no live site, and the `scripts/prod/` scripts other than `scripts/prod/bootstrap.sh` have nothing to act on. `DEPLOY_ENABLED` is unset, so a merge to `main` deploys nothing ([Workflows & branch protection](#71-workflows--branch-protection)). [Deploying to production](RUNBOOK.md#2-deploying-to-production) brings it back.
 
 Known gaps, priority order:
 
